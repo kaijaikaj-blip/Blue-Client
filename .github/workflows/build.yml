@@ -4,7 +4,9 @@ name: Build Blue Client
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
 
 jobs:
   build:
@@ -14,20 +16,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Debug project files
+      - name: Show project files
         run: |
+          echo "Current directory:"
           pwd
+          echo "Repository files:"
           ls -la
-          find . -maxdepth 3 \( -name "build.gradle" -o -name "settings.gradle" \)
+          echo "Gradle files:"
+          find . -maxdepth 4 -type f \( -name "build.gradle" -o -name "settings.gradle" \)
 
-      - name: Set up Java
+      - name: Set up Java 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: "25"
 
       - name: Build mod
-        run: gradle -p . build --no-daemon
+        run: gradle build --no-daemon
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
