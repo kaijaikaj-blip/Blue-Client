@@ -60,7 +60,6 @@ public final class ClickGuiScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        super.extractBackground(graphics, mouseX, mouseY, delta);
 
         // Main shell and top bar.
         graphics.fill(panelX, panelY, panelX + panelW, panelY + panelH, PANEL_BG);
