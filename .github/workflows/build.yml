@@ -30,7 +30,8 @@ jobs:
           distribution: temurin
           java-version: "25"
 
-      - name: Build mod
+           - name: Build mod
+        working-directory: ./blueclient-fabric-26.3
         run: gradle build --no-daemon
 
       - name: Upload JAR
