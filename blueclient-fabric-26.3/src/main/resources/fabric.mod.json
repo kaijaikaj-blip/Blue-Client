@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "blueclient",
+  "version": "${version}",
+  "name": "Blue Client",
+  "description": "A client-side Minecraft GUI foundation.",
+  "authors": ["BlueClient"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.blueclient.client.BlueClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "fabric-api": "*",
+    "java": ">=25"
+  }
+}
